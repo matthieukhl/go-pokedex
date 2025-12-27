@@ -1,5 +1,18 @@
 package main
 
+import (
+	"bufio"
+	"fmt"
+	"os"
+)
+
 func main() {
-	cleanInput("  hello  world. ")
+	scanner := bufio.NewScanner(os.Stdin)
+	for {
+		fmt.Print("Pokedex > ")
+		scanner.Scan()
+		input := scanner.Text()
+		slicedInput := cleanInput(input)
+		fmt.Printf("Your command was: %s\n", slicedInput[0])
+	}
 }
