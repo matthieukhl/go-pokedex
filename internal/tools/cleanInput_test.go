@@ -1,4 +1,4 @@
-package main
+package tools
 
 import (
 	"testing"
@@ -24,7 +24,7 @@ func TestCleanInput(t *testing.T) {
 	}
 
 	for _, c := range cases {
-		actual := cleanInput(c.input)
+		actual := CleanInput(c.input)
 
 		assertCorrectSliceLength(t, actual, c.expected)
 
