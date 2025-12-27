@@ -21,8 +21,14 @@ type cliCommand struct {
 }
 
 type config struct {
-	Next     *string
-	Previous *string
+	Next     *string        `json:"next"`
+	Previous *string        `json:"previous"`
+	Results  []locationArea `json:"results"`
+}
+
+type locationArea struct {
+	Name string `json:"name"`
+	Url  string `json:"url"`
 }
 
 func commandExit(config *config) error {
@@ -95,7 +101,9 @@ func callEndpoint(endpoint string, cfg *config) error {
 		log.Fatalf("Failed to unmarshal body: %v\n", err)
 	}
 
-	fmt.Printf("%s\n", body)
+	for _, location := range cfg.Results {
+		fmt.Println(location.Name)
+	}
 
 	return nil
 }
