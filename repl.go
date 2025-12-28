@@ -88,5 +88,10 @@ func getCommands() map[string]cliCommand {
 			description: "Throws a Pokeball at a Pokemon for a chance to catch it. If catched, Pokemon information is added to the user's Pokedex.",
 			callback:    commandCatch,
 		},
+		"inspect": {
+			name:        "inspect",
+			description: "Retrieves detailed information about a catched Pokemon",
+			callback:    commandInspect,
+		},
 	}
 }
